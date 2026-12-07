@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Check, Delete } from 'lucide-react';
+import { Delete } from 'lucide-react';
 import { scoreGuess } from './game';
 import type { Mark, Puzzle } from './game';
 import { words } from './words';
@@ -183,7 +183,7 @@ export function Board({ puzzle, onReplay }: { puzzle: Puzzle; onReplay: () => vo
                 return <button key={key} type="button" className={'key ' + (submit ? 'submit-key' : erase ? 'erase-key' : keyMarks.get(key) || '')}
                     disabled={finished || checking} aria-label={submit ? 'Submit guess' : key} title={submit ? 'Submit guess (Enter)' : undefined}
                     onClick={() => void press(key)}>
-                    {submit ? <><Check aria-hidden="true" size={16}/><span>Submit</span></> : erase ? <Delete aria-hidden="true" size={19}/> :
+                    {submit ? 'Submit' : erase ? <Delete aria-hidden="true" size={19}/> :
                         <span key={keyMarks.get(key) || 'unused'} className={keyMarks.has(key) ? 'key-reveal' : undefined}>{key}</span>}
                 </button>;
             })}</div>)}

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowRight, CalendarDays, CircleHelp, Infinity as InfinityIcon, Link2, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, CircleHelp, Infinity as InfinityIcon, Link2, SlidersHorizontal, X } from 'lucide-react';
 import { Play } from './Play';
 
 const modes = [
@@ -10,11 +10,11 @@ const modes = [
 ];
 
 function Home() {
-    const date = new Intl.DateTimeFormat('en', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date());
+    const date = new Intl.DateTimeFormat('en', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
     return <main className="home shell">
         <section className="daily-feature">
             <div className="feature-copy">
-                <div className="date"><CalendarDays size={16} />{date}</div>
+                <div className="date">{date}</div>
                 <h1>Daily Jordle</h1>
                 <p>One five-letter word. Six guesses.<br />A new puzzle every day.</p>
                 <Link className="primary" to="/daily">Play <ArrowRight size={17} /></Link>
