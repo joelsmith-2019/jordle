@@ -1,35 +1,26 @@
 # Jordle
-Joel's Version of Wordle.  
-Check it out live at https://joelsmith-2019.github.io/jordle/.
 
-## Deployment Status
-![CI/CD](https://github.com/joelsmith-2019/jordle/workflows/Node.js%20CI/badge.svg)
+A browser word game built with React, TypeScript, and Vite. Play the daily five-letter puzzle, start an unlimited classic game, choose a word length and number of attempts, or send a friend a puzzle of your own. Use your keyboard or the on-screen keys.
 
-# Work In Progress
-This application is still a work in progress.
+## Run locally
 
-## Features
-- Save progress in storage
-- Add hint capability
+Use Node.js 24.15 or a later 24.x release.
 
-## Bugs
-- None
+```sh
+npm ci
+npm start
+```
 
-## Solved
-- Play with Friends Version (Features a 'Share' Button)
-- Utilize new random word generator with standard English words
-- Add how-to play popup
-- Add author link
-- Add Jordle favicon and logo
-- Make the starting keyboard key color a lighter gray
-- Ensure random word chosen is in the dictionary!
-- Error Page (404): take them back to home page (show a silly goose)
-- Win / Loss effect
-- Win / Loss description with generic stats
-- Play loading effect when start game is selected
-- Back button to return to home from control panel
-- Control panel decides game settings
-- Keyboard unknown keys should be a lighter gray
-- Solution: TARTS and guess FLINT results in 0/5 correct, even though the last T in flint is similar
-- KEYBOARD NO LONGER WORKS ON CLICK!
+Open [localhost:5173](http://localhost:5173). Run `npm test` for the test suite and `npm run build` for an optimized build in `dist/jordle/`.
 
+## Game data
+
+Daily puzzles follow the original word sequence and change at local midnight. Classic Unlimited shuffles 625 familiar five-letter answers, including the original 565 daily words. Each answer appears once per cycle during a page visit. The game serves its English dictionary with its own static assets. It only loads the dictionary when a guess or a custom game needs it. The word list and its license are included in the build from the [word-list package](https://github.com/sindresorhus/word-list).
+
+Build Your Own links use hash routes. Existing links from the original game still open, including links with numeric settings encoded as strings. The word is encoded in the link so recipients can play without a server.
+
+## GitHub Pages
+
+Pull requests run tests and the production build. Pushes to `main` publish the tested files to the existing `gh-pages` branch. To rerun publication manually, use the Jordle workflow's **Run workflow** action or `npm run deploy` with an authenticated GitHub CLI.
+
+Pages serves the root of `gh-pages`. The relative base URL and hash routes support both a project subpath and a custom domain. The build includes `public/CNAME` for `jordle.joelsmith.io`. For that address to resolve, the domain's DNS must point `jordle` to `joelsmith-2019.github.io`.

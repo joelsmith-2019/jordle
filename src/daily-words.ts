@@ -1,5 +1,4 @@
-// The dialy word service returns a new word every day.
-let words = [
+export const dailyWords = [
     "front",
     "south",
     "sport",
@@ -566,33 +565,3 @@ let words = [
     "braid",
     "thigh"
 ];
-
-// Define daily word service
-const DailyWordService = {
-
-    // Get the daily word
-    getDailyWord: async () => {
-
-        // Start date (april 20, 2023)
-        let startMillis = new Date(2023, 3, 20).getTime();
-
-        // Get time since epoch
-        let currentMillis = new Date().getTime();
-
-        // Get number of days since startMillis
-        let daysSince = Math.floor((currentMillis - startMillis) / (1000 * 3600 * 24));
-
-        // Get the word
-        let word = words.length > 0 ? words[daysSince % words.length] : "cutie";
-
-        // Log the word
-        // console.log("Days since", daysSince);
-        // console.log(word);
-
-        // Return the word
-        return word;
-    }
-};
-
-// Export the service
-export default DailyWordService;
